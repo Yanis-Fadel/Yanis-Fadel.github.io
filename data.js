@@ -48,6 +48,9 @@ const I18N = {
     "projects.private": "Projet d'équipe — code non publié",
     "modal.problem": "Le problème", "modal.approach": "Approche", "modal.results": "Résultats", "modal.stack": "Technologies",
     "edu.title": "Formation",
+    "nav.certs": "Certifications", "certs.title": "Certifications",
+    "certs.lead": "Certifications et attestations obtenues.",
+    "certs.verify": "Vérifier", "certs.view": "Voir l'attestation",
     "contact.title": "Travaillons ensemble",
     "contact.lead": "Je recherche un stage PFE de 4 à 6 mois en data science, data engineering, NLP, computer vision ou IA embarquée. N'hésitez pas à me contacter.",
     "contact.copy": "Copier l'adresse", "contact.copied": "Adresse copiée ✓",
@@ -83,6 +86,9 @@ const I18N = {
     "projects.private": "Team project — code not published",
     "modal.problem": "The problem", "modal.approach": "Approach", "modal.results": "Results", "modal.stack": "Tech stack",
     "edu.title": "Education",
+    "nav.certs": "Certifications", "certs.title": "Certifications",
+    "certs.lead": "Certifications and certificates earned.",
+    "certs.verify": "Verify", "certs.view": "View certificate",
     "contact.title": "Let's work together",
     "contact.lead": "I'm looking for a 4–6 month final-year internship in data science, data engineering, NLP, computer vision or embedded AI. Feel free to reach out.",
     "contact.copy": "Copy address", "contact.copied": "Address copied ✓",
@@ -417,4 +423,19 @@ const EDUCATION = [
     degree: { fr: "Baccalauréat scientifique — Mathématiques et Sciences", en: "Scientific baccalaureate — Mathematics and Science" },
     place: { fr: "Toussiana, Burkina Faso", en: "Toussiana, Burkina Faso" },
   },
+];
+
+/* ---------- 7. CERTIFICATIONS & ATTESTATIONS ----------
+   La section n'apparaît sur le site que si cette liste contient au moins un élément.
+   Pour en ajouter une, copiez ce modèle dans la liste (entre les crochets) :
+
+  {
+    date: "2026",
+    title: { fr: "Nom de la certification", en: "Certification name" },
+    org: "Organisme (ex. AWS, Coursera, Kaggle)",
+    url: "https://lien-de-verification",        // facultatif : mettre "" si aucun
+    file: "assets/certifs/mon-attestation.pdf",  // facultatif : PDF ou image dans assets/certifs/
+  },
+*/
+const CERTIFICATIONS = [
 ];

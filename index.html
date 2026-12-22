@@ -35,6 +35,7 @@
         <a href="#experience" data-i18n="nav.experience">Expérience</a>
         <a href="#projects" data-i18n="nav.projects">Projets</a>
         <a href="#education" data-i18n="nav.education">Formation</a>
+        <a href="#certifications" data-i18n="nav.certs" hidden>Certifications</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -154,10 +155,20 @@ yanis.recherche()
       </div>
     </section>
 
+    <!-- CERTIFICATIONS (masquée automatiquement si la liste est vide) -->
+    <section class="section" id="certifications" hidden>
+      <div class="container">
+        <p class="eyebrow">06</p>
+        <h2 data-i18n="certs.title">Certifications</h2>
+        <p class="section-lead" data-i18n="certs.lead">Certifications et attestations obtenues.</p>
+        <div class="certs-grid" id="certsGrid"></div>
+      </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="section alt" id="contact">
       <div class="container contact">
-        <p class="eyebrow">06</p>
+        <p class="eyebrow" id="contactNum">06</p>
         <h2 data-i18n="contact.title">Travaillons ensemble</h2>
         <p class="section-lead" data-i18n="contact.lead">Je recherche un stage PFE de 4 à 6 mois en data science, data engineering, NLP, computer vision ou IA embarquée. N'hésitez pas à me contacter.</p>
         <div class="contact-card">

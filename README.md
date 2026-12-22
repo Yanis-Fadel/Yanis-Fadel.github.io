@@ -27,6 +27,7 @@ Tout se modifie dans `data.js` :
 
 - **Ajouter un lien** (LinkedIn, Kaggle…) : une ligne dans `LINKS`
 - **Ajouter un projet** : un bloc dans `PROJECTS` (copier un projet existant)
+- **Ajouter une certification / attestation** : un bloc dans `CERTIFICATIONS` (modèle en commentaire), fichier éventuel dans `assets/certifs/`. La section s'affiche automatiquement dès qu'il y en a une.
 - **Changer le CV** : remplacer `assets/CV_Yanis_Fadel_SOMDA.pdf`
 
 ## Lancer en local

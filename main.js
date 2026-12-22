@@ -26,6 +26,7 @@
     eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
     server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
     cloud: '<path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 13 3.5 3.5 0 0 0 6 19z"/>',
   };
   const icon = (n, s = 18) =>
@@ -113,9 +114,32 @@
     ).join("");
   }
 
+  function renderCerts() {
+    const list = typeof CERTIFICATIONS !== "undefined" ? CERTIFICATIONS : [];
+    const show = list.length > 0;
+    $("#certifications").hidden = !show;
+    $('.nav-links a[href="#certifications"]').hidden = !show;
+    $("#contactNum").textContent = show ? "07" : "06";
+    if (!show) return;
+    $("#certsGrid").innerHTML = list.map((c) => {
+      const title = typeof c.title === "string" ? c.title : c.title[lang] || c.title.fr;
+      return `<article class="cert reveal">
+        <span class="cert-icon">${icon("award", 20)}</span>
+        <div class="cert-body">
+          <h3>${esc(title)}</h3>
+          <p>${esc(c.org || "")}${c.date ? ` · <span class="year">${esc(c.date)}</span>` : ""}</p>
+          <div class="cert-links">
+            ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("certs.verify"))} ↗</a>` : ""}
+            ${c.file ? `<a href="${esc(c.file)}" target="_blank" rel="noopener">${esc(t("certs.view"))} ↗</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
   function renderAll() {
     renderStatic(); renderLinks(); renderSkills(); renderExperience();
-    renderFilters(); renderProjects(); renderEducation();
+    renderFilters(); renderProjects(); renderEducation(); renderCerts();
     observeReveal();
     if (modal.open && openId) openProject(openId);
   }
