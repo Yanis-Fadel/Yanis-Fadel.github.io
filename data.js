@@ -33,7 +33,7 @@ const I18N = {
     "stats.langs": "langues parlées", "stats.f1": "F1 en NER (CamemBERT)",
     "about.title": "À propos",
     "about.p1": "Élève ingénieur en 3e année de Sciences des Données, Big Data et Intelligence Artificielle à l'ENSIASD (Taroudant, Maroc), diplôme prévu en 2027.",
-    "about.p2": "Je pratique l'IA générative (LLM, RAG, agents), le machine learning, le deep learning et la computer vision. J'ai notamment développé un assistant téléphonique IA multilingue en temps réel, déployé un modèle prédictif en production via API REST et Docker, et embarqué un détecteur de véhicules sur Raspberry Pi.",
+    "about.p2": "Je pratique l'IA générative (LLM, RAG, agents), le machine learning, le deep learning et la computer vision. J'ai notamment développé un assistant téléphonique IA multilingue en temps réel, déployé un modèle prédictif en production via API REST et Docker, et construit un système de vision qui détecte l'occupation d'un parking.",
     "about.p3": "Ce qui m'importe : des modèles évalués honnêtement, du code testé, et des résultats compréhensibles par les personnes qui vont s'en servir.",
     "about.f1k": "Basé à", "about.f1v": "Taroudant, Maroc",
     "about.f2k": "Recherche", "about.f2v": "Stage PFE · 4–6 mois",
@@ -71,7 +71,7 @@ const I18N = {
     "stats.langs": "languages spoken", "stats.f1": "NER F1 score (CamemBERT)",
     "about.title": "About",
     "about.p1": "Third-year engineering student in Data Science, Big Data and Artificial Intelligence at ENSIASD (Taroudant, Morocco), graduating in 2027.",
-    "about.p2": "I work with generative AI (LLMs, RAG, agents), machine learning, deep learning and computer vision. Highlights include a real-time multilingual AI phone assistant, a predictive model deployed to production with a REST API and Docker, and a vehicle detector running on a Raspberry Pi.",
+    "about.p2": "I work with generative AI (LLMs, RAG, agents), machine learning, deep learning and computer vision. Highlights include a real-time multilingual AI phone assistant, a predictive model deployed to production with a REST API and Docker, and a vision system that tracks parking-lot occupancy.",
     "about.p3": "What I care about: honestly evaluated models, tested code, and results that the people using them can understand.",
     "about.f1k": "Based in", "about.f1v": "Taroudant, Morocco",
     "about.f2k": "Looking for", "about.f2v": "Final-year internship · 4–6 months",
@@ -168,6 +168,8 @@ const EXPERIENCE = [
    repo : lien GitHub (laisser "" si pas public)
    demo : lien de démo en ligne (Streamlit…) — facultatif               */
 const CATEGORIES = {
+  llm: { fr: "LLM & IA générative", en: "LLM & GenAI" },
+  mlops: { fr: "MLOps", en: "MLOps" },
   ml: { fr: "Machine learning", en: "Machine learning" },
   nlp: { fr: "NLP", en: "NLP" },
   vision: { fr: "Vision", en: "Vision" },
@@ -176,6 +178,106 @@ const CATEGORIES = {
 };
 
 const PROJECTS = [
+  {
+    id: "rag", cat: ["llm", "nlp"], year: "2026", featured: true,
+    title: { fr: "Assistant Code du travail — RAG évalué (Maroc & France)", en: "Labour-law assistant — evaluated RAG (Morocco & France)" },
+    summary: {
+      fr: "Assistant qui répond aux questions sur les codes du travail marocain et français en citant les articles, 100 % local, avec chaque étape mesurée.",
+      en: "Assistant answering questions on the Moroccan and French labour codes with article citations, fully local, with every stage measured.",
+    },
+    metric: { value: "60 %", label: { fr: "bon article en 1re position (vs 37 %)", en: "right article ranked first (vs 37%)" } },
+    problem: {
+      fr: "Un salarié parle de « se faire virer », la loi parle de « licenciement » : il faut retrouver le bon article malgré l'écart de vocabulaire, et ne jamais inventer de référence.",
+      en: "Employees say \"get fired\", the law says \"dismissal\": the right article must be found despite the vocabulary gap, without ever inventing a reference.",
+    },
+    approach: {
+      fr: [
+        "Découpage des textes officiels en 588 (Maroc) et 4 379 (France) articles avec leur contexte hiérarchique.",
+        "Six moteurs comparés : BM25, embeddings, fusion RRF, réécriture de la question et reranking par LLM.",
+        "Réponses rédigées par Llama 3.2 en local (Ollama), uniquement à partir des articles retrouvés et avec citations.",
+        "Jeu de 68 questions vérifiées + 10 hors sujet, Recall@k, MRR, nDCG et IC à 95 % par bootstrap.",
+      ],
+      en: [
+        "Official texts split into 588 (Morocco) and 4,379 (France) articles with their hierarchical context.",
+        "Six retrievers compared: BM25, embeddings, RRF fusion, query rewriting and LLM reranking.",
+        "Answers written locally by Llama 3.2 (Ollama), only from retrieved articles and with citations.",
+        "68 verified questions + 10 off-topic ones, Recall@k, MRR, nDCG and 95% bootstrap CIs.",
+      ],
+    },
+    results: {
+      fr: ["Bon article en 1re position : 60 % au Maroc (37 % sans reranking), 45 % en France (21 %).", "0 % de citation inventée au Maroc, 3 % en France.", "100 % de refus sur les questions hors sujet."],
+      en: ["Right article ranked first: 60% in Morocco (37% without reranking), 45% in France (21%).", "0% invented citations in Morocco, 3% in France.", "100% refusal on off-topic questions."],
+    },
+    stack: ["Python", "Ollama", "Llama 3.2", "BM25", "Embeddings", "Streamlit", "pytest"],
+    repo: "https://github.com/Yanis-Fadel/rag-code-travail",
+  },
+  {
+    id: "voice", cat: ["llm", "nlp"], year: "2026", featured: true,
+    title: { fr: "Agent vocal de prise de rendez-vous (FR · EN · AR)", en: "Voice agent for booking appointments (FR · EN · AR)" },
+    summary: {
+      fr: "Assistant vocal qui prend et annule les rendez-vous d'un cabinet médical en français, anglais et arabe, 100 % local (Whisper + Llama 3.2).",
+      en: "Voice assistant that books and cancels medical appointments in French, English and Arabic, fully local (Whisper + Llama 3.2).",
+    },
+    metric: { value: "100 %", label: { fr: "conversations réussies en texte (LLM seul : 5 %)", en: "successful text conversations (LLM alone: 5%)" } },
+    problem: {
+      fr: "Un LLM seul confirme des créneaux déjà pris, oublie le nom du patient ou change d'avis en cours de route : inacceptable pour un agenda médical.",
+      en: "An LLM alone confirms taken slots, forgets the patient's name or changes its mind mid-call: unacceptable for a medical schedule.",
+    },
+    approach: {
+      fr: [
+        "Le LLM comprend (sortie JSON contrainte), le code décide : vérifications, agenda SQLite, choix de la réponse.",
+        "Analyseurs de dates, heures, ordinaux et noms en trois langues, tolérants aux erreurs de transcription.",
+        "Transcription faster-whisper avec vocabulaire du domaine ; API FastAPI et page web avec micro.",
+        "Banc de 60 conversations simulées par un faux patient, comparaison LLM seul / LLM + règles.",
+      ],
+      en: [
+        "The LLM understands (constrained JSON output), code decides: checks, SQLite schedule, choice of reply.",
+        "Date, time, ordinal and name parsers in three languages, robust to transcription errors.",
+        "faster-whisper transcription with domain vocabulary; FastAPI API and web page with microphone.",
+        "Benchmark of 60 conversations played by a simulated patient, LLM alone vs LLM + rules.",
+      ],
+    },
+    results: {
+      fr: ["100 % de conversations réussies contre 5 % pour le LLM seul.", "Même score en français, anglais et arabe, pour les prises comme pour les annulations.", "4,6 tours en moyenne, 3,4 s par tour sur une carte graphique de 4 Go.", "À la voix, 22 % d'erreurs de transcription tombent sur les noms et les nombres : prochaine étape, épeler le nom et récapituler la date en toutes lettres."],
+      en: ["100% successful conversations vs 5% for the LLM alone.", "Same score in French, English and Arabic, for bookings and cancellations.", "4.6 turns on average, 3.4 s per turn on a 4 GB GPU.", "With voice, 22% transcription errors hit names and numbers: next step, spell the name and read the date back in words."],
+    },
+    stack: ["Python", "Ollama", "Llama 3.2", "faster-whisper", "FastAPI", "SQLite", "pytest"],
+    media: { src: "assets/projects/agent-vocal.png", caption: { fr: "Une prise de rendez-vous complète dans l'interface web.", en: "A complete booking in the web interface." } },
+    repo: "https://github.com/Yanis-Fadel/agent-vocal-rdv",
+  },
+  {
+    id: "mlops", cat: ["mlops", "ml"], year: "2026", featured: true,
+    title: { fr: "MLOps — détection de fraude surveillée", en: "MLOps — monitored fraud detection" },
+    summary: {
+      fr: "Chaîne complète autour d'un modèle de fraude : MLflow, API, surveillance de la dérive et réentraînement automatique champion/challenger.",
+      en: "Full pipeline around a fraud model: MLflow, API, drift monitoring and automatic champion/challenger retraining.",
+    },
+    metric: { value: "−65 %", label: { fr: "de coût vs modèle figé", en: "cost vs static model" } },
+    problem: {
+      fr: "Les fraudeurs changent de méthode : un modèle figé se dégrade sans prévenir. Il faut détecter la dérive, réentraîner au bon moment et ne déployer que des modèles meilleurs.",
+      en: "Fraudsters adapt: a static model silently degrades. Drift must be detected, retraining triggered at the right time, and only better models deployed.",
+    },
+    approach: {
+      fr: [
+        "24 heures de production rejouées avec dérive de concept et dérive des données simulées.",
+        "Surveillance par PSI et test KS (référence à la même heure la veille) et rappel glissant.",
+        "Trois stratégies comparées : figé, périodique, sur alerte avec validation champion/challenger.",
+        "MLflow (suivi + registre), API FastAPI, tableau de bord Streamlit, Docker Compose, CI.",
+      ],
+      en: [
+        "24 hours of production replayed with simulated concept and data drift.",
+        "PSI and KS monitoring (same-hour-yesterday reference) plus rolling recall.",
+        "Three strategies compared: static, periodic, alert-triggered with champion/challenger validation.",
+        "MLflow (tracking + registry), FastAPI, Streamlit dashboard, Docker Compose, CI.",
+      ],
+    },
+    results: {
+      fr: ["Coût 5 340 contre 15 170 pour le modèle figé (−65 %).", "Fraudes détectées : 78 % contre 34 %.", "Fausses alertes de dérive : de 24/24 h à 7/24 h grâce à la référence saisonnière."],
+      en: ["Cost 5,340 vs 15,170 for the static model (−65%).", "Fraud recall: 78% vs 34%.", "False drift alerts: from 24/24 h to 7/24 h with the seasonal reference."],
+    },
+    stack: ["MLflow", "FastAPI", "scikit-learn", "Docker", "Streamlit", "GitHub Actions"],
+    repo: "https://github.com/Yanis-Fadel/mlops-fraude",
+  },
   {
     id: "nlp", cat: ["nlp"], year: "2026", featured: true,
     title: { fr: "Extraction d'entités & classification de documents", en: "Entity extraction & document classification" },
@@ -279,26 +381,37 @@ const PROJECTS = [
     repo: "https://github.com/Yanis-Fadel/diabete-risque",
   },
   {
-    id: "park", cat: ["vision", "embedded"], year: "2025", featured: true,
-    title: { fr: "ParkVision", en: "ParkVision" },
+    id: "park", cat: ["vision"], year: "2025", featured: true,
+    title: { fr: "ParkVision — occupation de parking par vision", en: "ParkVision — vision-based parking occupancy" },
     summary: {
-      fr: "Détection de véhicules en temps réel avec YOLOv4 et OpenCV, entièrement embarquée sur Raspberry Pi.",
-      en: "Real-time vehicle detection with YOLOv4 and OpenCV, running fully on a Raspberry Pi.",
+      fr: "Application Java qui détecte les véhicules dans une vidéo de parking (YOLOv4 + OpenCV) et indique en temps réel les places libres, occupées ou mal utilisées.",
+      en: "Java application that detects vehicles in parking-lot video (YOLOv4 + OpenCV) and shows free, occupied and badly-used spaces in real time.",
     },
-    metric: { value: "Edge", label: { fr: "inférence 100 % locale", en: "100% on-device inference" } },
+    metric: { value: "100 %", label: { fr: "places bien classées sur images jamais vues (vs 97,7 %)", en: "spaces correctly classified on unseen frames (vs 97.7%)" } },
     problem: {
-      fr: "Détecter les véhicules sur un parking sans serveur ni connexion, sur un matériel peu puissant.",
-      en: "Detect vehicles in a parking lot with no server or connection, on low-power hardware.",
+      fr: "Savoir en temps réel quelles places sont libres à partir d'une simple caméra, sans capteur au sol.",
+      en: "Know in real time which spaces are free from a single camera, without ground sensors.",
     },
     approach: {
-      fr: ["Pipeline de computer vision complet : capture, détection YOLOv4, post-traitement OpenCV.", "Optimisation pour un environnement contraint (Raspberry Pi)."],
-      en: ["Full computer vision pipeline: capture, YOLOv4 detection, OpenCV post-processing.", "Optimised for a constrained environment (Raspberry Pi)."],
+      fr: [
+        "Détection des véhicules avec YOLOv4 (OpenCV DNN, GPU CUDA si disponible) et suppression des doublons (NMS).",
+        "Places calibrées à la souris comme des polygones ; occupation calculée par intersection polygone / boîte, lissée dans le temps.",
+        "Tableau de bord JavaFX (taux d'occupation, types de véhicules, alertes), comptes utilisateurs MySQL avec mots de passe hachés, Docker.",
+        "Évaluation sur des images annotées à la main et mesure de la vitesse selon la taille d'entrée du réseau.",
+      ],
+      en: [
+        "Vehicle detection with YOLOv4 (OpenCV DNN, CUDA GPU when available) and duplicate suppression (NMS).",
+        "Spaces calibrated with the mouse as polygons; occupancy from polygon/box intersection, smoothed over time.",
+        "JavaFX dashboard (occupancy rate, vehicle types, alerts), MySQL user accounts with hashed passwords, Docker.",
+        "Evaluation on hand-labelled frames and speed measured across network input sizes.",
+      ],
     },
     results: {
-      fr: ["Solution autonome fonctionnant en temps réel sur Raspberry Pi."],
-      en: ["Autonomous solution running in real time on a Raspberry Pi."],
+      fr: ["Sur la moitié test : 100 % des places bien classées, F1 « place libre » de 0,70 à 1,00.", "Seuil de confiance réglé sur une autre moitié des images : un minibus manqué est maintenant vu.", "152 ms par image sur CPU en entrée 320 px, aussi juste qu'en 608 px (540 ms).", "8 défauts de la première version corrigés (mauvaises classes, données aléatoires, mots de passe en clair…) et 21 tests."],
+      en: ["On the held-out half: 100% of spaces correctly classified, free-space F1 from 0.70 to 1.00.", "Confidence threshold tuned on the other half: a missed minibus is now detected.", "152 ms per frame on CPU at 320 px input, as accurate as 608 px (540 ms).", "8 defects of the first version fixed (wrong classes, random chart data, plain-text passwords…) and 21 tests."],
     },
-    stack: ["YOLOv4", "OpenCV", "Python", "Raspberry Pi"],
+    stack: ["Java", "JavaFX", "OpenCV", "YOLOv4", "MySQL", "Docker", "JUnit"],
+    media: { src: "assets/projects/parkvision.gif", caption: { fr: "Démo sur une vidéo libre de droits (Pexels) : les voitures sur la route sont détectées mais ne comptent pour aucune place.", en: "Demo on a royalty-free video (Pexels): cars on the road are detected but count for no space." } },
     repo: "https://github.com/Yanis-Fadel/Parkvision",
   },
   {

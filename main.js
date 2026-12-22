@@ -157,6 +157,7 @@
       <h3 id="modalTitle">${esc(p.title[lang])}</h3>
       <p class="lead">${esc(p.summary[lang])}</p>
       <div class="modal-metric"><strong>${esc(num(p.metric.value))}</strong><span>${esc(p.metric.label[lang])}</span></div>
+      ${p.media ? `<figure class="modal-media"><img src="${esc(p.media.src)}" alt="${esc(p.title[lang])}" loading="lazy"><figcaption>${esc(p.media.caption[lang])}</figcaption></figure>` : ""}
       <h4>${esc(t("modal.problem"))}</h4><p>${esc(p.problem[lang])}</p>
       <h4>${esc(t("modal.approach"))}</h4>${list(p.approach[lang])}
       <h4>${esc(t("modal.results"))}</h4>${list(p.results[lang], "results")}

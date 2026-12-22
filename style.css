@@ -312,3 +312,7 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.02em; margin: 6px 
   .nav, .hero-card, .filters, .modal, .toast, .hero::before { display: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+.modal-media { margin: 20px 0 4px; }
+.modal-media img { width: 100%; border-radius: 12px; border: 1px solid var(--border, #e2e8f0); display: block; }
+.modal-media figcaption { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
